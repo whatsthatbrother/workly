@@ -1,108 +1,133 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brother Workly Office · Free, offline office apps</title>
-<meta name="description" content="Brother Workly Office: free, open-source, offline office apps. Brother pdfly is ready; Slidely, Docly and Sheetly are on the way.">
-<meta name="theme-color" content="#0b0d12">
-<link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css">
+<meta name="description" content="Brother Workly Office: free, open-source, offline office apps for PDFs, slides, documents and spreadsheets. Brother pdfly is ready for Windows.">
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" href="assets/workly.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<nav>
-  <div class="container">
-    <a class="brand" href="./"><img src="assets/workly.svg" alt=""> Brother Workly</a>
-    <div class="links">
-      <a href="#apps" data-i18n="nav_apps"></a>
+<header>
+  <div class="container nav">
+    <a href="./" class="brand">
+      <span class="logo-grid" aria-hidden="true">
+        <span style="background:var(--blue)"></span><span style="background:var(--orange)"></span>
+        <span style="background:var(--cyan)"></span><span style="background:var(--green)"></span>
+      </span>
+      <span class="name">Brother Workly</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#suite" data-i18n="nav_apps"></a>
       <a href="#why" data-i18n="nav_why"></a>
       <a href="https://github.com/whatsthatbrother/brother-pdfly" data-i18n="nav_source"></a>
-      <a class="cta" href="pdfly/" data-i18n="nav_get"></a>
-    </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="sq">SQ</button>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-pill" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="sq">SQ</button>
+      </div>
+      <a href="pdfly/" class="btn-dark" data-i18n="nav_cta"></a>
     </div>
   </div>
-</nav>
-
-<header class="container hero" id="top">
-  <div>
-    <span class="badge"><span class="dot"></span> <span data-i18n="badge"></span></span>
-    <h1 data-i18n="h1"></h1>
-    <p class="lead" data-i18n="lead"></p>
-    <div class="dl">
-      <a class="btn primary" href="pdfly/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
-        <span><span data-i18n="dl_pdfly"></span><small data-i18n="dl_pdfly_sub"></small></span>
-      </a>
-      <a class="btn secondary" href="#apps">
-        <span><span data-i18n="see_apps"></span><small data-i18n="see_apps_sub"></small></span>
-      </a>
-    </div>
-    <p class="note" data-i18n="hero_note"></p>
-  </div>
-  <div class="shot"><img src="assets/shots/viewer.jpg" alt="" data-i18n-attr="alt:shot_alt" width="1280" height="800"></div>
 </header>
 
-<section class="block" id="apps">
-  <div class="container">
-    <div class="head">
-      <h2 data-i18n="apps_t"></h2>
-      <p data-i18n="apps_p"></p>
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="status-chip"><i></i><span data-i18n="hero_pill"></span></div>
+      <h1><span data-i18n="h1_a"></span> <span class="serif-accent" data-i18n="h1_b"></span></h1>
+      <p class="hero-sub" data-i18n="hero_sub"></p>
+      <div class="hero-actions">
+        <a href="pdfly/" class="btn-blue" data-i18n="cta_dl"></a>
+        <a href="#suite" class="btn-outline" data-i18n="cta_suite"></a>
+      </div>
+      <p class="hero-note" data-i18n="hero_note"></p>
+
+      <div id="suite">
+        <div class="stage-tabs" role="tablist" data-i18n-attr="aria-label:apps_label">
+          <button type="button" class="stage-tab active" role="tab" aria-selected="true" aria-controls="stage" data-app="pdfly"><span class="dot" style="background:var(--blue)"></span>pdfly</button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage" data-app="slidely" tabindex="-1"><span class="dot" style="background:var(--orange)"></span>Slidely</button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage" data-app="docly" tabindex="-1"><span class="dot" style="background:var(--cyan)"></span>Docly</button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage" data-app="sheetly" tabindex="-1"><span class="dot" style="background:var(--green)"></span>Sheetly</button>
+        </div>
+
+        <div class="stage-frame" id="stage" role="tabpanel" aria-live="polite">
+          <div class="stage-topbar">
+            <strong id="stageFile"></strong>
+            <span data-i18n="stage_bar"></span>
+          </div>
+          <div class="stage-content">
+            <div>
+              <span class="stage-tag" id="stageBadge"></span>
+              <h3 id="stageTitle"></h3>
+              <p id="stageDesc"></p>
+              <div class="feature-pills" id="stagePills"></div>
+              <a class="stage-link" id="stageLink" href="pdfly/"></a>
+            </div>
+            <div class="stage-visual">
+              <div class="stage-kicker" id="stageKicker"></div>
+              <div>
+                <div class="file" id="stageDoc"></div>
+                <div id="stageDocNote"></div>
+              </div>
+              <div class="stage-foot">
+                <span style="color:var(--green)" data-i18n="stage_sent"></span>
+                <span id="stageLicence"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="grid">
-      <div class="card">
-        <div class="app-icon"><img src="assets/pdfly-icon.png" alt=""></div>
-        <h3>Brother pdfly</h3>
-        <span class="tag ready" data-i18n="ready"></span>
-        <p data-i18n="pdfly_p"></p>
-        <a class="more" href="pdfly/" data-i18n="more"></a>
-      </div>
-      <div class="card">
-        <div class="app-icon" style="background:var(--slides)" aria-hidden="true">S</div>
-        <h3>Brother Slidely</h3>
-        <span class="tag" data-i18n="soon"></span>
-        <p data-i18n="slidely_p"></p>
-      </div>
-      <div class="card">
-        <div class="app-icon" style="background:var(--docs)" aria-hidden="true">D</div>
-        <h3>Brother Docly</h3>
-        <span class="tag" data-i18n="soon"></span>
-        <p data-i18n="docly_p"></p>
-      </div>
-      <div class="card">
-        <div class="app-icon" style="background:var(--sheets)" aria-hidden="true">X</div>
-        <h3>Brother Sheetly</h3>
-        <span class="tag" data-i18n="soon"></span>
-        <p data-i18n="sheetly_p"></p>
-      </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item"><strong>100%</strong><span data-i18n="t1"></span></div>
+      <div class="trust-item"><strong>0 €</strong><span data-i18n="t2"></span></div>
+      <div class="trust-item"><strong>Rust</strong><span data-i18n="t3"></span></div>
+      <div class="trust-item"><strong>EN / SQ</strong><span data-i18n="t4"></span></div>
     </div>
   </div>
-</section>
 
-<section class="block" id="why">
-  <div class="container">
-    <div class="head">
-      <h2 data-i18n="why_t"></h2>
-      <p data-i18n="why_p"></p>
+  <section id="why">
+    <div class="container">
+      <div class="sec-header">
+        <h2 data-i18n="why_h2"></h2>
+        <p data-i18n="why_sub"></p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-num" data-i18n="n1"></div><h3 data-i18n="w1_t"></h3><p data-i18n="w1_p"></p></div>
+        <div class="why-card"><div class="why-num" data-i18n="n2"></div><h3 data-i18n="w2_t"></h3><p data-i18n="w2_p"></p></div>
+        <div class="why-card"><div class="why-num" data-i18n="n3"></div><h3 data-i18n="w3_t"></h3><p data-i18n="w3_p"></p></div>
+        <div class="why-card"><div class="why-num" data-i18n="n4"></div><h3 data-i18n="w4_t"></h3><p data-i18n="w4_p"></p></div>
+        <div class="why-card"><div class="why-num" data-i18n="n5"></div><h3 data-i18n="w5_t"></h3><p data-i18n="w5_p"></p></div>
+        <div class="why-card"><div class="why-num" data-i18n="n6"></div><h3 data-i18n="w6_t"></h3><p data-i18n="w6_p"></p></div>
+      </div>
     </div>
-    <div class="grid three">
-      <div class="card feat"><div class="ico" aria-hidden="true">✈️</div><h3 data-i18n="w1_t"></h3><p data-i18n="w1_p"></p></div>
-      <div class="card feat"><div class="ico" aria-hidden="true">🔒</div><h3 data-i18n="w2_t"></h3><p data-i18n="w2_p"></p></div>
-      <div class="card feat"><div class="ico" aria-hidden="true">🆓</div><h3 data-i18n="w3_t"></h3><p data-i18n="w3_p"></p></div>
-      <div class="card feat"><div class="ico" aria-hidden="true">🇦🇱</div><h3 data-i18n="w4_t"></h3><p data-i18n="w4_p"></p></div>
-      <div class="card feat"><div class="ico" aria-hidden="true">⚡</div><h3 data-i18n="w5_t"></h3><p data-i18n="w5_p"></p></div>
-      <div class="card feat"><div class="ico" aria-hidden="true">🧩</div><h3 data-i18n="w6_t"></h3><p data-i18n="w6_p"></p></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<footer class="site">
-  <div class="container">
-    <span>© 2026 Workly · <span data-i18n="foot_suite"></span></span>
-    <span data-i18n="foot_credit"></span>
-    <span><a href="https://github.com/whatsthatbrother/brother-pdfly/issues" data-i18n="foot_issues"></a></span>
+  <section style="padding-top:20px">
+    <div class="container">
+      <div class="closing">
+        <div>
+          <h2 data-i18n="cl_t"></h2>
+          <p data-i18n="cl_p"></p>
+        </div>
+        <a href="pdfly/" class="btn-blue" data-i18n="cta_dl"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot-row">
+    <span data-i18n="foot"></span>
+    <a href="https://github.com/whatsthatbrother/brother-pdfly/issues" data-i18n="issue"></a>
   </div>
 </footer>
 
@@ -110,59 +135,118 @@
 window.STRINGS = {
   en: {
     title: "Brother Workly Office · Free, offline office apps",
-    nav_apps: "Apps", nav_why: "Why Workly", nav_source: "Source code", nav_get: "Get Brother pdfly",
-    badge: "<b>Brother pdfly</b> is available for Windows",
-    h1: "Your office, <span class='grad'>free and offline</span>.",
-    lead: "Brother Workly Office is a family of open-source desktop apps for PDFs, slides, documents and spreadsheets. No account, no tracking, no subscription.",
-    dl_pdfly: "Download Brother pdfly", dl_pdfly_sub: "Windows 10 and 11 · 64-bit",
-    see_apps: "See all apps", see_apps_sub: "Slidely, Docly and Sheetly are coming",
+    nav_apps: "Apps", nav_why: "Why Workly", nav_source: "Source code", nav_cta: "Get pdfly",
+    hero_pill: "Brother pdfly is ready for Windows 10 &amp; 11",
+    h1_a: "Your office,", h1_b: "free and offline.",
+    hero_sub: "Clean, open-source desktop apps for PDFs, slides, documents and spreadsheets. No account, no tracking, no subscription.",
+    cta_dl: "Download Brother pdfly", cta_suite: "Explore the Workly suite",
     hero_note: "Your files stay on your computer. The apps never send your documents anywhere.",
-    shot_alt: "Brother pdfly with a PDF open",
-    apps_t: "The apps", apps_p: "One look, one way of working, across every kind of office file.",
-    ready: "Available", soon: "Coming soon", more: "Learn more →",
-    pdfly_p: "Read, comment on, fill, sign, organize and protect PDFs. OCR for scanned pages, Albanian included.",
-    slidely_p: "Presentations: build slides and present them full screen.",
-    docly_p: "Documents: letters, reports and anything you write.",
-    sheetly_p: "Spreadsheets: tables, formulas and charts.",
-    why_t: "Why Workly", why_p: "Built for people who want their work to stay theirs.",
-    w1_t: "Works offline", w1_p: "Everything runs on your computer. No internet needed after you install.",
-    w2_t: "Private by design", w2_p: "No telemetry and no accounts. Nothing about your files leaves your PC.",
-    w3_t: "Free and open source", w3_p: "Free to use, free to share. The source code is public on GitHub.",
-    w4_t: "In English and Albanian", w4_p: "The interface speaks Albanian (Shqip) and many other languages.",
-    w5_t: "Fast", w5_p: "Native apps written in Rust: they open quickly and handle large files.",
-    w6_t: "One family", w6_p: "Every app shares the same look, shortcuts and command palette (Ctrl+K).",
-    foot_suite: "Brother Workly Office",
-    foot_credit: "Brother pdfly is based on the open-source PdfCraft (Apache-2.0 / MIT).",
-    foot_issues: "Report a problem"
+    apps_label: "Workly apps",
+    stage_bar: "Ctrl+K command palette · 100% offline",
+    stage_sent: "● 0 KB sent online",
+    t1: "Offline &amp; private", t2: "Free forever", t3: "Native speed", t4: "English &amp; Albanian",
+    why_h2: "Built for calm work,<br><span class='serif-accent'>no surprises.</span>",
+    why_sub: "One clean look, shared shortcuts, and total respect for your privacy.",
+    n1: "01 / OFFLINE", n2: "02 / PRIVACY", n3: "03 / OPEN SOURCE", n4: "04 / BILINGUAL", n5: "05 / PERFORMANCE", n6: "06 / UNIFIED",
+    w1_t: "Works offline", w1_p: "Everything runs locally on your PC. No internet needed after install.",
+    w2_t: "Private by design", w2_p: "No telemetry and no accounts. Nothing about your files leaves your computer.",
+    w3_t: "Free and open source", w3_p: "Free for personal and business use. The source code is public on GitHub.",
+    w4_t: "In English and Albanian", w4_p: "The interface and OCR speak Albanian (Shqip) and many other languages.",
+    w5_t: "Native Rust speed", w5_p: "Native apps that open quickly and handle large files without lag.",
+    w6_t: "One family, one flow", w6_p: "The same look, shortcuts and Ctrl+K command palette in every app.",
+    cl_t: "Try Brother pdfly today.", cl_p: "Light, fast and completely free for Windows 10 &amp; 11 (64-bit).",
+    foot: "© 2026 Workly · Brother Workly Office · Brother pdfly is based on PdfCraft (Apache-2.0 / MIT)",
+    issue: "Report a problem →",
+    apps: {
+      pdfly: { badge: "Available now", file: "Brother pdfly · Windows 64-bit", desc: "Read, comment on, fill, sign, organize and protect PDFs. OCR for scanned pages, Albanian included.", pills: ["OCR in Albanian &amp; English", "Fill &amp; Sign", "Combine &amp; Compress", "Protect &amp; Redact"], link: "See Brother pdfly →", kicker: "Native Rust engine", doc: "Showcase.pdf", note: "Opens instantly, works offline, zero telemetry.", licence: "Apache-2.0 / MIT" },
+      slidely: { badge: "Coming soon", file: "Brother Slidely · In development", desc: "Presentations: build clean slides and present them full screen without lag.", pills: ["Full-screen presenter", "Vector shapes", "Fast export", "Ctrl+K palette"], kicker: "In development", doc: "Pitch.pptx", note: "Slides, presenter mode and export, the Workly way.", licence: "Open source" },
+      docly: { badge: "Coming soon", file: "Brother Docly · In development", desc: "Documents: letters, reports and anything you write, with clean typography and PDF export.", pills: ["Clean typography", "Local autosave", "DOCX &amp; PDF", "Distraction-free"], kicker: "In development", doc: "Report.docx", note: "Writing without distractions, saved on your PC.", licence: "Open source" },
+      sheetly: { badge: "Coming soon", file: "Brother Sheetly · In development", desc: "Spreadsheets: fast calculations, modern formulas and clear charts for your data.", pills: ["Fast formulas", "Clear charts", "CSV / XLSX", "Native Rust"], kicker: "In development", doc: "Budget.xlsx", note: "Tables and charts that stay on your computer.", licence: "Open source" }
+    }
   },
   sq: {
     title: "Brother Workly Office · Aplikacione zyre falas, pa internet",
-    nav_apps: "Aplikacionet", nav_why: "Pse Workly", nav_source: "Kodi burimor", nav_get: "Merr Brother pdfly",
-    badge: "<b>Brother pdfly</b> është gati për Windows",
-    h1: "Zyra jote, <span class='grad'>falas dhe pa internet</span>.",
-    lead: "Brother Workly Office është një familje aplikacionesh desktop me kod të hapur për PDF, prezantime, dokumente dhe tabela. Pa llogari, pa gjurmim, pa abonim.",
-    dl_pdfly: "Shkarko Brother pdfly", dl_pdfly_sub: "Windows 10 dhe 11 · 64-bit",
-    see_apps: "Shiko të gjitha", see_apps_sub: "Slidely, Docly dhe Sheetly po vijnë",
-    hero_note: "Skedarët e tu mbeten në kompjuterin tënd. Aplikacionet nuk i dërgojnë dokumentet askund.",
-    shot_alt: "Brother pdfly me një PDF të hapur",
-    apps_t: "Aplikacionet", apps_p: "Një pamje, një mënyrë pune, për çdo lloj skedari zyre.",
-    ready: "Gati", soon: "Së shpejti", more: "Më shumë →",
-    pdfly_p: "Lexo, komento, plotëso, nënshkruaj, rregullo dhe mbro PDF. OCR për faqe të skanuara, edhe në shqip.",
-    slidely_p: "Prezantime: krijo slajde dhe prezanto në ekran të plotë.",
-    docly_p: "Dokumente: letra, raporte dhe çdo gjë që shkruan.",
-    sheetly_p: "Tabela: rreshta, formula dhe grafikë.",
-    why_t: "Pse Workly", why_p: "E ndërtuar për ata që duan që puna e tyre të mbetet e tyre.",
-    w1_t: "Punon pa internet", w1_p: "Gjithçka punon në kompjuterin tënd. Pas instalimit nuk të duhet internet.",
-    w2_t: "Privatësi që në fillim", w2_p: "Pa telemetri dhe pa llogari. Asgjë nga skedarët e tu nuk del nga PC-ja.",
-    w3_t: "Falas dhe me kod të hapur", w3_p: "Falas për përdorim dhe shpërndarje. Kodi është publik në GitHub.",
-    w4_t: "Në shqip dhe anglisht", w4_p: "Ndërfaqja flet shqip dhe shumë gjuhë të tjera.",
-    w5_t: "I shpejtë", w5_p: "Aplikacione native në Rust: hapen shpejt dhe përballojnë skedarë të mëdhenj.",
-    w6_t: "Një familje", w6_p: "Çdo aplikacion ka të njëjtën pamje, shkurtore dhe paletë komandash (Ctrl+K).",
-    foot_suite: "Brother Workly Office",
-    foot_credit: "Brother pdfly bazohet në PdfCraft me kod të hapur (Apache-2.0 / MIT).",
-    foot_issues: "Raporto një problem"
+    nav_apps: "Aplikacionet", nav_why: "Pse Workly", nav_source: "Kodi burimor", nav_cta: "Shkarko pdfly",
+    hero_pill: "Brother pdfly është gati për Windows 10 &amp; 11",
+    h1_a: "Zyra jote,", h1_b: "falas dhe pa internet.",
+    hero_sub: "Aplikacione desktop të pastra dhe me kod të hapur për PDF, prezantime, dokumente dhe tabela. Pa llogari, pa gjurmim, pa abonim.",
+    cta_dl: "Shkarko Brother pdfly", cta_suite: "Eksploro familjen Workly",
+    hero_note: "Skedarët e tu mbeten në kompjuterin tënd. Aplikacionet nuk dërgojnë asgjë askund.",
+    apps_label: "Aplikacionet Workly",
+    stage_bar: "Paleta e komandave Ctrl+K · 100% pa internet",
+    stage_sent: "● 0 KB të dërguara në internet",
+    t1: "Pa internet &amp; privat", t2: "Falas përgjithmonë", t3: "Shpejtësi native", t4: "Anglisht &amp; Shqip",
+    why_h2: "Ndërtuar për punë të qetë,<br><span class='serif-accent'>pa surpriza.</span>",
+    why_sub: "Një pamje e pastër, shkurtore të njëjta dhe respekt total për privatësinë tënde.",
+    n1: "01 / PA INTERNET", n2: "02 / PRIVATËSI", n3: "03 / KOD I HAPUR", n4: "04 / DYGJUHËSH", n5: "05 / SHPEJTËSI", n6: "06 / NJË FAMILJE",
+    w1_t: "Punon pa internet", w1_p: "Gjithçka ekzekutohet lokalisht në PC. Pas instalimit nuk të duhet lidhje interneti.",
+    w2_t: "Privatësi nga dizajni", w2_p: "Pa telemetri dhe pa llogari. Dokumentet e tua nuk dërgohen në asnjë server.",
+    w3_t: "Falas dhe me kod të hapur", w3_p: "Falas për përdorim personal e biznesor. Kodi burimor është publik në GitHub.",
+    w4_t: "Në shqip dhe anglisht", w4_p: "Ndërfaqja dhe OCR-ja mbështesin gjuhën shqipe dhe shumë gjuhë të tjera.",
+    w5_t: "Shpejtësi në Rust", w5_p: "Aplikacione native që hapen shpejt dhe përballojnë dokumente të mëdha pa ngecje.",
+    w6_t: "Një familje, një ritëm", w6_p: "E njëjta pamje, të njëjtat shkurtore dhe paleta e komandave Ctrl+K kudo.",
+    cl_t: "Provo Brother pdfly sot.", cl_p: "I lehtë, i shpejtë dhe krejtësisht falas për Windows 10 &amp; 11 (64-bit).",
+    foot: "© 2026 Workly · Brother Workly Office · Brother pdfly bazohet në PdfCraft (Apache-2.0 / MIT)",
+    issue: "Raporto një problem →",
+    apps: {
+      pdfly: { badge: "I disponueshëm tani", file: "Brother pdfly · Windows 64-bit", desc: "Lexo, komento, plotëso, nënshkruaj, organizo dhe mbro PDF. OCR për faqe të skanuara, përfshirë gjuhën shqipe.", pills: ["OCR shqip &amp; anglisht", "Plotëso &amp; nënshkruaj", "Bashko &amp; kompreso", "Mbro &amp; fshih tekstin"], link: "Shiko Brother pdfly →", kicker: "Motor native në Rust", doc: "Showcase.pdf", note: "Hapet menjëherë, punon pa internet, zero telemetri.", licence: "Apache-2.0 / MIT" },
+      slidely: { badge: "Së shpejti", file: "Brother Slidely · Në zhvillim", desc: "Prezantime të pastra: ndërto slajde moderne dhe prezantoji në ekran të plotë pa vonesa.", pills: ["Prezantim në ekran të plotë", "Forma vektoriale", "Eksport i shpejtë", "Paleta Ctrl+K"], kicker: "Në zhvillim", doc: "Prezantimi.pptx", note: "Slajde, modaliteti i prezantimit dhe eksporti, në stilin Workly.", licence: "Kod i hapur" },
+      docly: { badge: "Së shpejti", file: "Brother Docly · Në zhvillim", desc: "Dokumente: letra, raporte dhe gjithçka që shkruan, me tipografi të pastër dhe eksport PDF.", pills: ["Tipografi e pastër", "Ruajtje automatike lokale", "DOCX &amp; PDF", "Pa shpërqendrime"], kicker: "Në zhvillim", doc: "Raporti.docx", note: "Shkrim pa shpërqendrime, i ruajtur në PC-në tënde.", licence: "Kod i hapur" },
+      sheetly: { badge: "Së shpejti", file: "Brother Sheetly · Në zhvillim", desc: "Tabela: llogaritje të shpejta, formula moderne dhe grafikë të qartë për të dhënat e tua.", pills: ["Formula të shpejta", "Grafikë të qartë", "CSV / XLSX", "Native në Rust"], kicker: "Në zhvillim", doc: "Buxheti.xlsx", note: "Tabela dhe grafikë që mbeten në kompjuterin tënd.", licence: "Kod i hapur" }
+    }
   }
 };
+
+(function () {
+  var looks = {
+    pdfly:   { bg: "#dbeafe", fg: "#1d4ed8", color: "var(--blue)",   title: "Brother pdfly" },
+    slidely: { bg: "#ffedd5", fg: "#9a3412", color: "var(--orange)", title: "Brother Slidely" },
+    docly:   { bg: "#cffafe", fg: "#155e75", color: "var(--cyan)",   title: "Brother Docly" },
+    sheetly: { bg: "#d1fae5", fg: "#065f46", color: "var(--green)",  title: "Brother Sheetly" }
+  };
+  var current = "pdfly";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".stage-tab"));
+  function $(id) { return document.getElementById(id); }
+  function render() {
+    var lang = window.worklyLang ? window.worklyLang() : "en";
+    var s = (window.STRINGS[lang] || window.STRINGS.en).apps[current];
+    var look = looks[current];
+    $("stageFile").textContent = s.file;
+    var badge = $("stageBadge");
+    badge.textContent = s.badge; badge.style.background = look.bg; badge.style.color = look.fg;
+    $("stageTitle").textContent = look.title;
+    $("stageDesc").textContent = s.desc;
+    $("stagePills").innerHTML = s.pills.map(function (p) { return "<span>" + p + "</span>"; }).join("");
+    var link = $("stageLink");
+    link.hidden = !s.link; if (s.link) link.textContent = s.link;
+    var kicker = $("stageKicker");
+    kicker.textContent = s.kicker; kicker.style.color = look.color;
+    $("stageDoc").textContent = s.doc;
+    $("stageDocNote").textContent = s.note;
+    $("stageLicence").textContent = s.licence;
+  }
+  function select(tab, focus) {
+    current = tab.getAttribute("data-app");
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    if (focus) tab.focus();
+    render();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { select(tab, false); });
+    tab.addEventListener("keydown", function (e) {
+      var next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+      if (next === null) return;
+      e.preventDefault();
+      select(tabs[(next + tabs.length) % tabs.length], true);
+    });
+  });
+  window.onLangChange = render;
+})();
 </script>
 <script src="config.js"></script>
 <script src="assets/lang.js"></script>

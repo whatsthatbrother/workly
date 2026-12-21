@@ -6,6 +6,8 @@ window.WORKLY = {
       tag: "v0.23.1",
       releases: "https://github.com/whatsthatbrother/brother-pdfly/releases",
       files: {
+        setup: "brother-workly-office-setup-0.23.1-online.exe",
+        offline: "brother-workly-office-setup-0.23.1-offline.exe",
         msi: "brother-pdfly-0.23.1-windows-x64.msi",
         zip: "brother-pdfly-0.23.1-windows-x64-portable.zip"
       }

@@ -5,10 +5,10 @@ Static site for GitHub Pages (no build step). Served at https://whatsthatbrother
 - `index.html`: the suite page (Brother Pdfly, Slidely, Docly, Sheetly).
 - `pdfly/index.html`: the Brother Pdfly page, with download links.
 - `config.js`: **the one file to edit for a new release** (version, tag, file names).
-- `assets/`: shared CSS (`site.css`), the EN/SQ language switch (`lang.js`), icons, screenshots, fonts.
+- `assets/`: shared CSS (`site.css`), the script that fills in texts and links (`texts.js`), icons, screenshots, fonts.
 - `assets/fonts/`: Plus Jakarta Sans and Instrument Serif (SIL OFL 1.1, licences beside them), served from this site so visitors make no requests to Google.
 
-English is the default; Albanian is the second language (the choice is remembered in the browser).
+The site is in English.
 Each page keeps its texts in `window.STRINGS` at the bottom.
 
 Publishing: Settings → Pages → Deploy from a branch → `main` / root.

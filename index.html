@@ -15,8 +15,8 @@
   <div class="container nav">
     <a href="./" class="brand">
       <span class="logo-grid" aria-hidden="true">
-        <span style="background:var(--blue)"></span><span style="background:var(--orange)"></span>
-        <span style="background:var(--cyan)"></span><span style="background:var(--green)"></span>
+        <span style="background:var(--cyan)"></span><span style="background:var(--orange)"></span>
+        <span style="background:var(--blue)"></span><span style="background:var(--green)"></span>
       </span>
       <span class="name">Brother Workly</span>
     </a>
@@ -49,10 +49,10 @@
 
       <div id="suite">
         <div class="stage-tabs" role="tablist" data-i18n-attr="aria-label:apps_label">
-          <button type="button" class="stage-tab active" role="tab" aria-selected="true" aria-controls="stage" data-app="pdfly"><span class="dot" style="background:var(--blue)"></span>Pdfly</button>
-          <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage" data-app="slidely" tabindex="-1"><span class="dot" style="background:var(--orange)"></span>Slidely</button>
-          <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage" data-app="docly" tabindex="-1"><span class="dot" style="background:var(--cyan)"></span>Docly</button>
-          <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage" data-app="sheetly" tabindex="-1"><span class="dot" style="background:var(--green)"></span>Sheetly</button>
+          <button type="button" class="stage-tab active" role="tab" aria-selected="true" aria-controls="stage" data-app="pdfly"><img class="tab-icon" src="assets/icons/pdfly.svg" alt="" width="24" height="24">Pdfly</button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage" data-app="slidely" tabindex="-1"><img class="tab-icon" src="assets/icons/slidely.svg" alt="" width="24" height="24">Slidely</button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage" data-app="docly" tabindex="-1"><img class="tab-icon" src="assets/icons/docly.svg" alt="" width="24" height="24">Docly</button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" aria-controls="stage" data-app="sheetly" tabindex="-1"><img class="tab-icon" src="assets/icons/sheetly.svg" alt="" width="24" height="24">Sheetly</button>
         </div>
 
         <div class="stage-frame" id="stage" role="tabpanel" aria-live="polite">
@@ -63,6 +63,7 @@
           <div class="stage-content">
             <div>
               <span class="stage-tag" id="stageBadge"></span>
+              <img class="stage-icon" id="stageIcon" src="assets/icons/pdfly.svg" alt="" width="72" height="72">
               <h3 id="stageTitle"></h3>
               <p id="stageDesc"></p>
               <div class="feature-pills" id="stagePills"></div>
@@ -155,7 +156,7 @@ window.STRINGS = {
     w5_t: "Native Rust speed", w5_p: "Native apps that open quickly and handle large files without lag.",
     w6_t: "One family, one flow", w6_p: "The same look, shortcuts and Ctrl+K command palette in every app.",
     cl_t: "Try Brother Pdfly today.", cl_p: "Light, fast and completely free for Windows 10 &amp; 11 (64-bit).",
-    foot: "© 2026 Workly · Brother Workly Office · Brother Pdfly is based on PdfCraft (Apache-2.0 / MIT)",
+    foot: "Created by Diar Fazliu · © 2026 · Brother Workly Office · Open source (MIT / Apache-2.0)",
     issue: "Report a problem →",
     apps: {
       pdfly: { badge: "Available now", file: "Brother Pdfly · Windows 64-bit", desc: "Read, comment on, fill, sign, organize and protect PDFs. OCR for scanned pages, Albanian included.", pills: ["OCR in Albanian &amp; English", "Fill &amp; Sign", "Combine &amp; Compress", "Protect &amp; Redact"], link: "See Brother Pdfly →", kicker: "Native Rust engine", doc: "Showcase.pdf", note: "Opens instantly, works offline, zero telemetry.", licence: "Apache-2.0 / MIT" },
@@ -186,7 +187,7 @@ window.STRINGS = {
     w5_t: "Shpejtësi në Rust", w5_p: "Aplikacione native që hapen shpejt dhe përballojnë dokumente të mëdha pa ngecje.",
     w6_t: "Një familje, një ritëm", w6_p: "E njëjta pamje, të njëjtat shkurtore dhe paleta e komandave Ctrl+K kudo.",
     cl_t: "Provo Brother Pdfly sot.", cl_p: "I lehtë, i shpejtë dhe krejtësisht falas për Windows 10 &amp; 11 (64-bit).",
-    foot: "© 2026 Workly · Brother Workly Office · Brother Pdfly bazohet në PdfCraft (Apache-2.0 / MIT)",
+    foot: "Krijuar nga Diar Fazliu · © 2026 · Brother Workly Office · Kod i hapur (MIT / Apache-2.0)",
     issue: "Raporto një problem →",
     apps: {
       pdfly: { badge: "I disponueshëm tani", file: "Brother Pdfly · Windows 64-bit", desc: "Lexo, komento, plotëso, nënshkruaj, organizo dhe mbro PDF. OCR për faqe të skanuara, përfshirë gjuhën shqipe.", pills: ["OCR shqip &amp; anglisht", "Plotëso &amp; nënshkruaj", "Bashko &amp; kompreso", "Mbro &amp; fshih tekstin"], link: "Shiko Brother Pdfly →", kicker: "Motor native në Rust", doc: "Showcase.pdf", note: "Hapet menjëherë, punon pa internet, zero telemetri.", licence: "Apache-2.0 / MIT" },
@@ -199,9 +200,9 @@ window.STRINGS = {
 
 (function () {
   var looks = {
-    pdfly:   { bg: "#dbeafe", fg: "#1d4ed8", color: "var(--blue)",   title: "Brother Pdfly" },
+    pdfly:   { bg: "#cffafe", fg: "#155e75", color: "var(--cyan)",   title: "Brother Pdfly" },
     slidely: { bg: "#ffedd5", fg: "#9a3412", color: "var(--orange)", title: "Brother Slidely" },
-    docly:   { bg: "#cffafe", fg: "#155e75", color: "var(--cyan)",   title: "Brother Docly" },
+    docly:   { bg: "#dbeafe", fg: "#1d4ed8", color: "var(--blue)",   title: "Brother Docly" },
     sheetly: { bg: "#d1fae5", fg: "#065f46", color: "var(--green)",  title: "Brother Sheetly" }
   };
   var current = "pdfly";
@@ -212,6 +213,7 @@ window.STRINGS = {
     var s = (window.STRINGS[lang] || window.STRINGS.en).apps[current];
     var look = looks[current];
     $("stageFile").textContent = s.file;
+    $("stageIcon").src = "assets/icons/" + current + ".svg";
     var badge = $("stageBadge");
     badge.textContent = s.badge; badge.style.background = look.bg; badge.style.color = look.fg;
     $("stageTitle").textContent = look.title;

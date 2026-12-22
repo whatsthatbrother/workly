@@ -55,7 +55,8 @@ h1 { font-size: clamp(2.8rem, 6.2vw, 4.9rem); font-weight: 800; letter-spacing: 
 .stage-tabs { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; background: var(--surface-soft); padding: 5px; border-radius: 14px; border: 1px solid var(--line); margin-bottom: 24px; }
 .stage-tab { border: none; background: transparent; padding: 9px 18px; border-radius: 10px; font: 700 13.5px "Plus Jakarta Sans", sans-serif; color: var(--ink-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.16s; }
 .stage-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07); }
-.dot { width: 9px; height: 9px; border-radius: 3px; }
+.tab-icon { width: 24px; height: 24px; flex: none; }
+.stage-icon { display: block; width: 72px; height: 72px; margin: 14px 0 10px -4px; }
 .stage-frame { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 22px; box-shadow: 0 30px 70px -24px rgba(17, 19, 24, 0.14); overflow: hidden; text-align: left; }
 .stage-topbar { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #fcfcfb; font-size: 13px; color: var(--ink-muted); }
 .stage-content { padding: 40px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }

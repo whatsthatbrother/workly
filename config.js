@@ -12,7 +12,8 @@ window.WORKLY = {
         zip: "brother-pdfly-0.23.2-windows-x64-portable.zip",
         appimage: "brother-pdfly-0.23.2-linux-x86_64.AppImage",
         deb: "brother-pdfly-0.23.2-linux-x86_64.deb",
-        rpm: "brother-pdfly-0.23.2-linux-x86_64.rpm"
+        rpm: "brother-pdfly-0.23.2-linux-x86_64.rpm",
+        dmg: "brother-pdfly-0.23.2-macos-universal.dmg"
       }
     }
   }

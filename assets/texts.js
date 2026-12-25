@@ -21,8 +21,11 @@ document.addEventListener("DOMContentLoaded", function () {
   var c = window.WORKLY || {};
   document.querySelectorAll("[data-download]").forEach(function (a) {
     var app = c.apps && c.apps[a.getAttribute("data-app") || "pdfly"];
-    var file = app && app.files[a.getAttribute("data-download")];
-    if (file) a.href = app.releases + "/download/" + app.tag + "/" + file;
+    var kind = a.getAttribute("data-download");
+    var file = app && app.files[kind];
+    var older = app && app.older && app.older[kind];
+    if (file) a.href = app.releases + "/download/" + (older ? "v" + older : app.tag) + "/" + file;
+    if (file && older) a.textContent += " (" + older + ")";
   });
   document.querySelectorAll("[data-version]").forEach(function (el) {
     var app = c.apps && c.apps[el.getAttribute("data-version")];

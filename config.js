@@ -5,8 +5,6 @@ window.WORKLY = {
       version: "0.26.0",
       tag: "v0.26.0",
       releases: "https://github.com/whatsthatbrother/brother-pdfly/releases",
-      // A file still at an older release: its own version. Remove the line once the new file is out.
-      older: { dmg: "0.25.0" },
       files: {
         setup: "brother-workly-office-setup-0.26.0-online.exe",
         offline: "brother-workly-office-setup-0.26.0-offline.exe",
@@ -15,7 +13,7 @@ window.WORKLY = {
         appimage: "brother-pdfly-0.26.0-linux-x86_64.AppImage",
         deb: "brother-pdfly-0.26.0-linux-x86_64.deb",
         rpm: "brother-pdfly-0.26.0-linux-x86_64.rpm",
-        dmg: "brother-pdfly-0.25.0-macos-universal.dmg"
+        dmg: "brother-pdfly-0.26.0-macos-universal.dmg"
       }
     }
   }

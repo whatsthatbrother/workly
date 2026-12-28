@@ -2,17 +2,19 @@
 window.WORKLY = {
   apps: {
     pdfly: {
-      version: "0.25.0",
-      tag: "v0.25.0",
+      version: "0.26.0",
+      tag: "v0.26.0",
       releases: "https://github.com/whatsthatbrother/brother-pdfly/releases",
+      // A file still at an older release: its own version. Remove the line once the new file is out.
+      older: { dmg: "0.25.0" },
       files: {
-        setup: "brother-workly-office-setup-0.25.0-online.exe",
-        offline: "brother-workly-office-setup-0.25.0-offline.exe",
-        msi: "brother-pdfly-0.25.0-windows-x64.msi",
-        zip: "brother-pdfly-0.25.0-windows-x64-portable.zip",
-        appimage: "brother-pdfly-0.25.0-linux-x86_64.AppImage",
-        deb: "brother-pdfly-0.25.0-linux-x86_64.deb",
-        rpm: "brother-pdfly-0.25.0-linux-x86_64.rpm",
+        setup: "brother-workly-office-setup-0.26.0-online.exe",
+        offline: "brother-workly-office-setup-0.26.0-offline.exe",
+        msi: "brother-pdfly-0.26.0-windows-x64.msi",
+        zip: "brother-pdfly-0.26.0-windows-x64-portable.zip",
+        appimage: "brother-pdfly-0.26.0-linux-x86_64.AppImage",
+        deb: "brother-pdfly-0.26.0-linux-x86_64.deb",
+        rpm: "brother-pdfly-0.26.0-linux-x86_64.rpm",
         dmg: "brother-pdfly-0.25.0-macos-universal.dmg"
       }
     }
